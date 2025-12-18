@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gift Card Spesial ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+    }
+
+    .card {
+      width: 360px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      padding: 25px;
+      text-align: center;
+      animation: fadeIn 1.2s ease;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      z-index: 2;
+    }
+
+    h1 { color: #ff4b6e; }
+    p { color: #444; }
+
+    .heart {
+      font-size: 40px;
+      animation: beat 1s infinite;
+      color: #ff4b6e;
+      margin: 15px 0;
+    }
+
+    button {
+      background: #ff4b6e;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .hidden {
+      opacity: 0;
+      transform: translateX(40px);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    /* BUNGA */
+    .flower {
+      position: absolute;
+      top: -50px;
+      font-size: 24px;
+      animation: fall linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+
+    @keyframes beat {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+
+<audio id="musik" autoplay loop>
+  <!-- Lagu: About You - The 1975 (gunakan file yang diperoleh secara legal) -->
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+</head>
+<body>
+
+  <div class="card" id="page1">
+    <h1>Hai Cipaaa 💕</h1>
+    <p>Ada hadiah kecil yang spesial buat kamuuu</p>
+
+    <div class="heart">❤️</div>
+
+    <button onclick="bukaHadiah()">Buka Gift Card</button>
+
+    <div id="hadiah" class="hidden">
+      <h2>🎁 Gift Card 🎁</h2>
+      <p>
+        Ini Gift card agar kamu <br>
+        semangat dalam ngejalanin uas,<br>
+        makasii yaa uda buka<br>
+        oyaa kalau km pencet buka gift card akan muncul bunga kecil
+      </p>
+      <p><strong>Tetap semangat ❤️</strong></p>
+      <button onclick="kePesan()">Lihat Pesan Khusus 💌</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="page2">
+    <h1>Pesan untuk Kamu 💖</h1>
+    <p>
+      i just wanna say, semangat yaa ujiannya and i really appreciate for what you have done for yourself, <br>
+      terimakasih udah mau usaha keras buat diri kamu sendiri dan kamu harus tau bahwa kamu adalah orang yang selalu hebat, <br>
+      terimakasih banyak kamu udah mau peduli sama diri kamu sendiri. <br>
+      aku sangat menghargai itu, aku yakin kamu bisa selesain ujian kamu dengan hebat, <br>
+      dan aku selalu tau kamu salah satu orang terhebat yang aku kenal, have a lovely day Cipaa ❤️
+    </p>
+    <p><strong>Aku sayang kamu ❤️</strong></p>
+    <button onclick="kembali()">⬅ Kembali</button>
+  </div>
+
+  <script>
+    function bukaHadiah() {
+      const musik = document.getElementById('musik');
+      musik.muted = false;
+      musik.play();
+      document.getElementById('hadiah').classList.remove('hidden');
+      mulaiBunga();
+    }
+
+    function kePesan() {
+      const p1 = document.getElementById('page1');
+      const p2 = document.getElementById('page2');
+      p1.classList.add('hidden');
+      setTimeout(() => {
+        p2.classList.remove('hidden');
+      }, 300);
+    }
+
+    function kembali() {
+      const p1 = document.getElementById('page1');
+      const p2 = document.getElementById('page2');
+      p2.classList.add('hidden');
+      setTimeout(() => {
+        p1.classList.remove('hidden');
+      }, 300);
+    }
+  
+    function mulaiBunga() {
+      for (let i = 0; i < 25; i++) {
+        const bunga = document.createElement('div');
+        bunga.classList.add('flower');
+        bunga.innerHTML = '🌸';
+        bunga.style.left = Math.random() * 100 + 'vw';
+        bunga.style.animationDuration = (3 + Math.random() * 5) + 's';
+        document.body.appendChild(bunga);
+
+        setTimeout(() => {
+          bunga.remove();
+        }, 8000);
+      }
+    }
+  </script>
+
+</body>
+</html>
